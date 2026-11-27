@@ -33,20 +33,21 @@ void GuiText2::Draw()
 
 void GuiText2::VerticalJust(Vec2f& p)
 {
+  const float h = CalcLineHeight();
   switch (m_vjust)
   {
   case AMJU_VJUST_TOP:
-    p.y -= CalcLineHeight(); // +ve Y is UP
+    p.y -= h; // +ve Y is UP
     return;
 
   case AMJU_VJUST_BOTTOM:
     p.y -= GetSize().y; // SUBTRACT: move down to bottom, (+ve y is up)
-    p.y += CalcLineHeight() * GetNumLines(); // ADD height of lines
+    p.y += h * (GetNumLines() - 1); // ADD height of lines
     return;
 
   case AMJU_VJUST_CENTRE:
-    p.y -= GetSize().y * .5f; // SUBTRACT: move half way DOWN, (+ve y is up)
-    p.y += CalcLineHeight() * .5f * GetNumLines(); // ADD half height
+    p.y -= .5f * (GetSize().y + h); // SUBTRACT: move half way DOWN, (+ve y is up)
+    p.y += h * .5f * (GetNumLines() - 1); // ADD half height
     return;
   }
 }
