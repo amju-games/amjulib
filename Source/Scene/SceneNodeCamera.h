@@ -12,7 +12,8 @@ namespace Amju
 {
 // * SceneNodeCamera *
 // Look-at camera, i.e. sets modelview matrix, but not projection matrix.
-// Base class for perspective and ortho cameras
+// Base class for perspective and ortho cameras, which do set the 
+//  projection matrix.
 class SceneNodeCamera : public SceneNode
 {
 public:
@@ -22,22 +23,30 @@ public:
   void SetLookAtPos(const Vec3f&);
   void SetUpVec(const Vec3f&);
 
-  void SetFromCamera(const Camera& c);
-
   const Vec3f& GetEyePos() const;
   const Vec3f& GetLookAtPos() const;
+
+  virtual bool Load(File*) override;
+  virtual void Draw() override;
+
+  // Get modelview matrix
+  const Matrix& GetModelViewMatrix() const { return m_modelview; }
+  // Get projection matrix
+  const Matrix& GetProjectionMatrix() const { return m_projection; }
+
+protected:
+  void SetFromCamera(const Camera& c);
 
   // Calc view transformation matrix from view dir and up vector
   // (like in gluLookAt)
   Matrix GetMatrix() const;
 
-  virtual bool Load(File*) override;
-  virtual void Draw() override;
-
-protected:
   Vec3f m_eye;
   Vec3f m_lookat;
   Vec3f m_up;
+
+  Matrix m_modelview;
+  Matrix m_projection;
 };
 
 class SceneNodeCameraPersp : public SceneNodeCamera

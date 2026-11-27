@@ -169,6 +169,7 @@ void SceneNodeCameraPersp::Draw()
   AmjuGL::SetPerspectiveProjection(
     m_perspective[0], m_perspective[1], m_perspective[2], m_perspective[3]);
 
+  m_projection.Projection();
   SceneNodeCamera::Draw();
 }
 
@@ -179,6 +180,7 @@ void SceneNodeCameraOrtho::Draw()
   AmjuGL::SetOrthoProjection(
     m_ortho[0], m_ortho[1], m_ortho[2], m_ortho[3], m_ortho[4], m_ortho[5]);
 
+  m_projection.Projection();
   SceneNodeCamera::Draw();
 }
 
@@ -192,6 +194,8 @@ void SceneNodeCamera::Draw()
     m_eye.x, m_eye.y, m_eye.z,  // eye
     m_lookat.x, m_lookat.y, m_lookat.z,  // target
     m_up.x, m_up.y, m_up.z); // up
+
+  m_modelview.ModelView();
 }
 
 Matrix SceneNodeCamera::GetMatrix() const
