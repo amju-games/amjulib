@@ -691,6 +691,21 @@ bool GuiTextBase::HandleAttrib(const std::string& s)
     m_just = AMJU_JUST_CENTRE;
     return true;
   }
+  else if (s == "top")
+  {
+    m_vjust = AMJU_VJUST_TOP;
+    return true;
+  }
+  else if (s == "bottom")
+  {
+    m_vjust = AMJU_VJUST_BOTTOM;
+    return true;
+  }
+  else if (s == "vcentre")
+  {
+    m_vjust = AMJU_VJUST_CENTRE;
+    return true;
+  }
   else if (s == "multi")
   {
     SetIsMulti(true);

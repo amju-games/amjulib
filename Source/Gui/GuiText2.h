@@ -35,6 +35,9 @@ public:
   float GetTextWidth(const std::string& text) const; // public for Width Finder
 
 protected:
+  // Adjust p.y according to vertical justification setting
+  void VerticalJust(Vec2f& p);
+
   void BuildTriList();
 
   void BuildTriListForLine(const std::string& str, const Vec2f& pos);

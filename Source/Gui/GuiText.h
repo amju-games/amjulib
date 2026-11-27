@@ -28,6 +28,7 @@ class GuiTextBase : public IGuiText, public GuiElement
 {
 public:
   enum Just { AMJU_JUST_LEFT, AMJU_JUST_RIGHT, AMJU_JUST_CENTRE };
+  enum VJust { AMJU_VJUST_TOP, AMJU_VJUST_BOTTOM, AMJU_VJUST_CENTRE };
 
   // Set the scale for fonts.
   // A character at font size 1 takes up 1/20th of the screen height.
@@ -40,6 +41,7 @@ public:
   const std::string& GetPreLocalisedText() const { return m_preLocalisedText; }
 
   virtual void SetJust(Just j) { m_just = j; }
+  virtual void SetVJust(VJust vj) { m_vjust = vj; }
 
   Font* GetFont();
   void SetFont(Font*);
@@ -108,6 +110,7 @@ protected:
   std::string m_fontName;
   PFont m_font;
   Just m_just = AMJU_JUST_LEFT;
+  VJust m_vjust = AMJU_VJUST_TOP;
   float m_textSize = 1.f; // "point" size
   bool m_isMulti = false; // true for multi-line text
   Strings m_lines; // for multi-line text, this is m_text split into lines
