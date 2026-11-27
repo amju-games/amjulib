@@ -70,16 +70,17 @@ struct Vec3
     return *this;
   }
 
-  void Normalise()
+  Vec3& Normalise()
   {
-      AssertValid();
-      float s = SqLen();
-      if (s == 0) return;
-      float n = 1.0f / static_cast<float>(sqrt(s));
-      x *= n;
-      y *= n;
-      z *= n;
-      AssertValid();
+    AssertValid();
+    float s = SqLen();
+    if (s == 0) return *this;
+    float n = 1.0f / static_cast<float>(sqrt(s));
+    x *= n;
+    y *= n;
+    z *= n;
+    AssertValid();
+    return *this;
   }
 };
 
