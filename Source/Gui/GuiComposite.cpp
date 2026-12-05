@@ -2,7 +2,6 @@
 // (c) Copyright Juliet Colman 2000-2026
 
 #include "precomp.h" // first include
-
 #include <algorithm>
 #include <AmjuFirst.h>
 #include <EventPoller.h>
@@ -550,6 +549,8 @@ bool GuiComposite::OnKeyEvent(const KeyEvent& ke)
 
 bool GuiComposite::SetFocusPrevChild()
 {
+  if (m_children.size() < 2) return false;
+
   const int s = static_cast<int>(m_children.size());
   for (int i = 0; i < s; i++)
   {
@@ -569,6 +570,8 @@ bool GuiComposite::SetFocusPrevChild()
 
 bool GuiComposite::SetFocusNextChild()
 {
+  if (m_children.size() < 2) return false;
+
   for (unsigned int i = 0; i < m_children.size(); i++)
   {
     if (m_children[i]->HasFocus())
