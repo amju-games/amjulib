@@ -24,6 +24,7 @@ public:
   void Draw() override;
   void OnGetFocus() override;
   void TextToSpeech() override;
+  bool HasFocus() const override;
 
   // EventListener overrides - respond to mouse/cursor movement
   //  and button presses

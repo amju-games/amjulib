@@ -2,7 +2,6 @@
 // (c) Copyright Juliet Colman 2000-2026
 
 #include "precomp.h" // first include
-
 #include "GuiDecorator.h"
 
 namespace Amju
@@ -25,5 +24,20 @@ GuiElement* GuiDecorator::GetChild()
 { 
   Assert(m_children.size() == 1);
   return GuiComposite::GetChild(0); 
+}
+
+const GuiElement* GuiDecorator::GetChild() const
+{
+  return const_cast<GuiDecorator*>(this)->GetChild();
+}
+
+void GuiDecorator::SetHasFocus(bool f)
+{
+  GetChild()->SetHasFocus(f);
+}
+
+bool GuiDecorator::HasFocus() const
+{
+  return GetChild()->HasFocus();
 }
 }

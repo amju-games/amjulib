@@ -63,8 +63,8 @@ public:
   bool IsSelected() const { return m_isSelected; }
 
   // Item with focus responds to keyboard events etc.
-  void SetHasFocus(bool f);
-  bool HasFocus() const;  
+  virtual void SetHasFocus(bool f);
+  virtual bool HasFocus() const;  
 
   virtual void OnGetFocus() {}
   void SetOnFocusFunc(CommandFunc onFocusFunc);
