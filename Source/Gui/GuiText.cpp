@@ -544,6 +544,31 @@ float GuiTextBase::GetTextWidth(const std::string& text) const
   return textWidth * m_scaleX * m_textSize;
 }
 
+static std::string JustificationString(GuiText::Just j, GuiText::VJust vj)
+{
+  std::string s;
+
+  // Add string for horizontal justification
+  static const std::map<GuiText::Just, std::string> JUST_MAP = 
+  {
+    {GuiText::AMJU_JUST_LEFT, "left"},
+    {GuiText::AMJU_JUST_RIGHT, "right"},
+    {GuiText::AMJU_JUST_CENTRE, "centre"}
+  };
+  s += ", " + JUST_MAP.at(j);
+
+  // Add string for vertical justification
+  static const std::map<GuiText::VJust, std::string> VJUST_MAP =
+  {
+    {GuiText::AMJU_VJUST_TOP, "top"},
+    {GuiText::AMJU_VJUST_BOTTOM, "bottom"},
+    {GuiText::AMJU_VJUST_CENTRE, "vcentre"}
+  };
+  s += ", " + VJUST_MAP.at(vj);
+
+  return s;
+}
+
 bool GuiTextBase::Save(File* f)
 {
   if (!f->Write(GetTypeName()))
@@ -581,17 +606,13 @@ bool GuiText::SaveTextInfo(File* f)
   {
     s += ", multi";
   }
-  // TODO bgCol, fgCol, scale, justification
+
   s += ", fgcol=" + ToHexString(m_fgCol);
   s += ", bgcol=" + ToHexString(m_bgCol);
   s += ", sx=" + ToString(m_scaleX);
-
-  static const std::map<Just, std::string> JUST_MAP = { 
-    {AMJU_JUST_LEFT, "left"},
-    {AMJU_JUST_RIGHT, "right"},
-    {AMJU_JUST_CENTRE, "centre"}
-  };
-  s += ", " + JUST_MAP.at(m_just);
+  s += ", spY=" + ToString(m_spacingY);
+  
+  s += JustificationString(m_just, m_vjust);
 
   if (!f->Write(s))
   {
