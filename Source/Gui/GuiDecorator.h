@@ -14,7 +14,11 @@ public:
   bool Load(File* f) override;
   bool Save(File* f) override;
 
+  void SetHasFocus(bool f) override;
+  bool HasFocus() const override;
+
   GuiElement* GetChild();
+  const GuiElement* GetChild() const;
 };
 }
 

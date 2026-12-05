@@ -2,7 +2,6 @@
 // (c) Copyright Juliet Colman 2000-2026
 
 #include "precomp.h" // first include
-
 #include "GuiText2.h"
 
 namespace Amju
@@ -32,6 +31,27 @@ void GuiText2::Draw()
   BuildTriList();
 }
 
+void GuiText2::VerticalJust(Vec2f& p)
+{
+  const float h = CalcLineHeight();
+  switch (m_vjust)
+  {
+  case AMJU_VJUST_TOP:
+    p.y -= h; // +ve Y is UP
+    return;
+
+  case AMJU_VJUST_BOTTOM:
+    p.y -= GetSize().y; // SUBTRACT: move down to bottom, (+ve y is up)
+    p.y += h * (GetNumLines() - 1); // ADD height of lines
+    return;
+
+  case AMJU_VJUST_CENTRE:
+    p.y -= .5f * (GetSize().y + h); // SUBTRACT: move half way DOWN, (+ve y is up)
+    p.y += h * .5f * (GetNumLines() - 1); // ADD half height
+    return;
+  }
+}
+
 void GuiText2::BuildTriList()
 {
   m_tris.clear(); // required for multi-line
@@ -39,6 +59,9 @@ void GuiText2::BuildTriList()
   const Vec2f& pos = GetCombinedPos();
 
   Vec2f p(pos);
+  // Set p.y according to vertical justification set.
+  VerticalJust(p);
+
   const float oldSize = m_font->GetSize();
   m_font->SetSize(m_textSize * oldSize);
 

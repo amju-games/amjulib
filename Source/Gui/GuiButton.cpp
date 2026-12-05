@@ -29,6 +29,11 @@ GuiButton::GuiButton()
   m_guiText = new GuiText;
 }
 
+bool GuiButtonBase::HasFocus() const 
+{
+  return IsFocusButton();
+}
+
 void GuiButton::AdjustTextPos()
 {
   // TODO This would be much simpler if GuiButtonBase was a Composite.
@@ -140,7 +145,7 @@ void GuiButtonBase::SetIsFocusButton(bool isFocusButton)
   }
   else
   {
-    focusButton = 0;
+    focusButton = nullptr;
   }
 
 #endif //ENABLE_FOCUS_BUTTON
