@@ -23,7 +23,6 @@ static float s_cursorTranslateY = 0;
 
 EventPollerImpl* EventPoller::GetImpl()
 {
-  Assert(m_pImpl.GetPtr());
   return m_pImpl;
 }
 
