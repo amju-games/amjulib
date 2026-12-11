@@ -151,7 +151,10 @@ void AmjuGLOpenGLBase::Viewport(int x, int y, int w, int h)
 {
   AMJU_CALL_STACK;
 
-  GL_CHECK(glViewport(x, y, w, h));
+  if (w > 0 && h > 0)
+  {
+    GL_CHECK(glViewport(x, y, w, h));
+  }
 }
 
 void AmjuGLOpenGLBase::PushAttrib(uint32 attrib)
