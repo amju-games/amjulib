@@ -83,10 +83,16 @@ sub MaybeLocalise($)
     LocaliseCppFile($_);
   }
 
-  elsif ((/\.csv/) or (/\.txt/))
+  elsif (/\.csv/) 
   {
     #print "LOCALISING FILE: $_\n";
-    LocaliseFile($_);
+    LocaliseCsvFile($_);
+  }
+
+  elsif (/\.txt/) 
+  {
+    #print "LOCALISING FILE: $_\n";
+    LocaliseTxtFile($_);
   }
 }
 
@@ -117,13 +123,13 @@ sub AddToStringTable($)
   return $id;
 }
 
-# Localise a txt or csv file
+# Localise a csv file
 # --------------------------
 #
 # For each line of file, look for all occurrences of @@@<string>
 # Add each string found to the string table
 # Replace string with $$$<id>
-sub LocaliseFile($)
+sub LocaliseCsvFile($)
 {
     my $fileToLocalise = shift;
     
@@ -145,6 +151,58 @@ sub LocaliseFile($)
             print "  -> Found string: '$str' (Assigned ID: $id)\n";
             "\$\$\$$id"; # Replacement string
         /ge) {
+            $wasChanged = 1;
+        }
+    }
+
+    if (!$wasChanged) {
+        print "No @@@ strings found in $fileToLocalise\n";
+        return;
+    }
+
+    # Output logic
+    if ($mode eq "nowrite") {
+        print "\n--- PREVIEW: $fileToLocalise ---\n";
+        print @lines; 
+        print "\n--- END PREVIEW ---\n";
+    }
+    else {
+        print "WRITING: $fileToLocalise\n";
+        open(OUT, '>', $fileToLocalise) or die "Cannot write to $fileToLocalise: $!";
+        print OUT @lines;
+        close(OUT);
+    }
+}
+
+# Localise a txt file
+# --------------------------
+#
+# For each line of file, look for all occurrences of @@@<string>
+# Add each string found to the string table
+# Replace string with $$$<id>
+sub LocaliseTxtFile($)
+{
+    my $fileToLocalise = shift;
+    
+    unless (open(IN, '<', $fileToLocalise)) {
+        print "Error: Could not open $fileToLocalise\n";
+        return;
+    }
+    my @lines = <IN>;
+    close(IN);
+
+    my $wasChanged = 0;
+
+    foreach my $line (@lines) {
+        # Match optional leading spaces (not tabs), then @@@ and non-tab/non-newline characters
+        if ($line =~ s{^( *)@@@([^\t\n\r]+)}{
+            my $indent = $1;
+            my $str    = $2;
+            $str =~ s/[ \t]+$//; # Optional: trim trailing horizontal spaces from the extracted string
+            my $id     = AddToStringTable($str);
+            print " -> Found string: '$str' (Assigned ID: $id)\n";
+            "$indent// $str\n$indent\$\$\$$id";
+        }e) {
             $wasChanged = 1;
         }
     }
