@@ -664,6 +664,8 @@ void AmjuGLOpenGL::SetTexture(
 {
   AMJU_CALL_STACK;
 
+  if (width == 0 || height == 0) return;
+
   GL_CHECK(glGenTextures(1, (GLuint*)th));
   GL_CHECK(glBindTexture(GL_TEXTURE_2D, *th));
 

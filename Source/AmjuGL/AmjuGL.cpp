@@ -518,6 +518,7 @@ void AmjuGL::DrawLine(const Vec3& v1, const Vec3& v2)
 void AmjuGL::Draw(Drawable* drawable)
 {
   AMJU_CALL_STACK;
+  IMPL_CHECK;
 
   if (drawable)
   {
@@ -731,6 +732,7 @@ void AmjuGL::PopAttrib()
 void AmjuGL::Enable(uint32 flags)
 {
   AMJU_CALL_STACK;
+  IMPL_CHECK;
 
   if (currentFlags & flags)
   {

@@ -10,7 +10,12 @@
 #define GLES_SILENCE_DEPRECATION
 #endif
 
+// Turn this on to enable logging of every OpenGL statement
+//#define YES_LOG_OPENGL_STATEMENTS
+
 #include <AmjuFirst.h>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <thread>
 #include <Drawable.h>
@@ -71,6 +76,36 @@ void CheckOpenGLError(const char* stmt, const char* fname, int line)
   }
 }
   
+void LogOpenGLStatement(const char* stmt, const char* fname, int line)
+{
+#ifdef YES_LOG_OPENGL_STATEMENTS
+  static std::ofstream log("opengl-log.txt");
+  if (!log) return;
+
+  std::string strStatement = stmt ? stmt : "<null statement>";
+  if (!fname)
+  {
+    log
+      << strStatement
+      << std::endl;
+  }
+  else
+  {
+    auto strFilename =
+      std::filesystem::path(fname).filename();
+    log
+      << strStatement
+      << " "
+      << strFilename
+      << ":"
+      << line
+      << std::endl;
+  }
+  log.flush();
+
+#endif // YES_LOG_OPENGL_STATEMENTS
+}
+
 bool AmjuGLOpenGLBase::s_shaderSupport = false;
 
 void AmjuGLOpenGLBase::BeginScene()
@@ -126,6 +161,8 @@ void AmjuGLOpenGLBase::Init()
 void AmjuGLOpenGLBase::InitFrame(float clearR, float clearG, float clearB)
 {
   AMJU_CALL_STACK;
+  
+  LogOpenGLStatement("** NEW FRAME **");
 
   // Do GL initialisation before we draw the frame.
   AmjuGL::Enable(AmjuGL::AMJU_DEPTH_READ);

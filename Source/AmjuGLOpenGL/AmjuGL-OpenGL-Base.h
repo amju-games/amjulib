@@ -9,11 +9,16 @@
 
 namespace Amju
 {
+// Check for wrong thread, and for openGL error code.
 void CheckOpenGLError(const char* stmt, const char* fname, int line);
+
+// If logging is enabled, log the statement/filename/line.
+void LogOpenGLStatement(const char* stmt, const char* fname = nullptr, int line = 0);
 
 #ifdef _DEBUG
 
 #define GL_CHECK(stmt) do { \
+LogOpenGLStatement(#stmt, __FILE__, __LINE__); \
 stmt; \
 CheckOpenGLError(#stmt, __FILE__, __LINE__); \
 } while (0)
