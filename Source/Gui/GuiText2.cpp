@@ -56,7 +56,12 @@ void GuiText2::BuildTriList()
 {
   m_tris.clear(); // required for multi-line
 
-  const Vec2f& pos = GetCombinedPos();
+  // Get top left position from which to draw.
+  // We got m_combinedTransform from the mview matrix in Draw,
+  //  now we get the (x, y) translation elements.
+  // This correctly applies AmjuGL::Translates as well as
+  //  the combined pos.
+  const Vec2f& pos { m_combinedTransform[12], m_combinedTransform[13] };
 
   Vec2f p(pos);
   // Set p.y according to vertical justification set.
