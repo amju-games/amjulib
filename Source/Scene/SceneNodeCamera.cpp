@@ -75,11 +75,17 @@ void SceneNodeCameraPersp::SetPerspParams(float fovy, float aspect, float nearDi
 
 bool SceneNodeCameraPersp::Load(File* f)
 {
-  if (!SceneNodeCamera::Load(f))
-  {
-    return false;
-  }
+  if (!SceneNodeCamera::Load(f)) return false;
 
+  if (!LoadPerspectiveParams(f)) return false;
+
+  if (!LoadChildren(f)) return false;
+
+  return true;
+}
+
+bool SceneNodeCameraPersp::LoadPerspectiveParams(File* f)
+{
   std::string s;
   if (!f->GetDataLine(&s))
   {
@@ -96,13 +102,6 @@ bool SceneNodeCameraPersp::Load(File* f)
   {
     m_perspective[i] = ToFloat(strs[i]);
   }
-
-  if (!LoadChildren(f))
-  {
-    return false;
-  }
-
-  return true;
 }
 
 bool SceneNodeCameraOrtho::Load(File* f)

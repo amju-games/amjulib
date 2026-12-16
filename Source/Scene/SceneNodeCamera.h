@@ -58,11 +58,14 @@ public:
   virtual void Draw() override;
   virtual bool Load(File*) override;
 
-  void SetPerspParams(float fovy, float aspeect, float nearDist, float farDist);
+  void SetPerspParams(float fovy, float aspect, float nearDist, float farDist);
 
-private:
+protected:
+  // Load the fov/aspect/near/far line.
+  bool LoadPerspectiveParams(File* f);
+
+protected:
   // fovy, aspect, near, far
-  //float m_perspective[4];
   std::array<float, 4> m_perspective;
 };
 
