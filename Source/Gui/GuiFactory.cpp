@@ -12,6 +12,7 @@
 #include "GuiDecChoose.h"
 #include "GuiDecColour.h"
 #include "GuiDecColourPalette.h"
+#include "GuiDecHide.h"
 #include "GuiDecInclude.h"
 #include "GuiDecRotate.h"
 #include "GuiDecScale.h"
@@ -54,6 +55,7 @@ GuiFactory::GuiFactory()
   Add(GuiDecChoose::NAME, &CreateT<GuiDecChoose>);
   Add(GuiDecColour::NAME, &CreateT<GuiDecColour>);
   Add(GuiDecColourPalette::NAME, &CreateT<GuiDecColourPalette>);
+  Add(GuiDecHide::NAME, &CreateT<GuiDecHide>);
   Add(GuiDecInclude::NAME, &CreateT<GuiDecInclude>);
   Add(GuiDecRotate::NAME, &CreateT<GuiDecRotate>);
   Add(GuiDecScale::NAME, &CreateT<GuiDecScale>);
