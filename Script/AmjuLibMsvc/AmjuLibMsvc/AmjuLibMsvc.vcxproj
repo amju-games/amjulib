@@ -386,6 +386,7 @@ copy_files.bat
     <ClCompile Include="..\..\..\Source\Gui\GuiDecChoose.cpp" />
     <ClCompile Include="..\..\..\Source\Gui\GuiDecColour.cpp" />
     <ClCompile Include="..\..\..\Source\Gui\GuiDecColourPalette.cpp" />
+    <ClCompile Include="..\..\..\Source\Gui\GuiDecHide.cpp" />
     <ClCompile Include="..\..\..\Source\Gui\GuiDecInclude.cpp" />
     <ClCompile Include="..\..\..\Source\Gui\GuiDecorator.cpp" />
     <ClCompile Include="..\..\..\Source\Gui\GuiDecRotate.cpp" />
@@ -958,6 +959,7 @@ copy_files.bat
     <ClInclude Include="..\..\..\Source\Gui\GuiDecChoose.h" />
     <ClInclude Include="..\..\..\Source\Gui\GuiDecColour.h" />
     <ClInclude Include="..\..\..\Source\Gui\GuiDecColourPalette.h" />
+    <ClInclude Include="..\..\..\Source\Gui\GuiDecHide.h" />
     <ClInclude Include="..\..\..\Source\Gui\GuiDecInclude.h" />
     <ClInclude Include="..\..\..\Source\Gui\GuiDecorator.h" />
     <ClInclude Include="..\..\..\Source\Gui\GuiDecRotate.h" />
