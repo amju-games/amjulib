@@ -64,6 +64,8 @@ public:
   // TODO can do this in ES?
   virtual void UpdateTexture(const AmjuGL::TextureHandle th, int x, int y, int w, int h, const uint8* data);
  
+  virtual void DestroyShader(Shader*);
+
 protected:
   friend class GLShader;
   // True if shaders are supported on this machine

@@ -124,6 +124,7 @@ public:
 
   virtual Shader* LoadShader(const std::string& shaderFileName) = 0;
   virtual void UseShader(Shader*) = 0;
+  virtual void DestroyShader(Shader*) = 0;
 
   // Subclasses set m_shaderDir in ctor.
   // NB Just the dir, with no trailing slash.

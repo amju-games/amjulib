@@ -30,7 +30,7 @@ public:
   GLShader();
   ~GLShader();
 
-  virtual bool Load(const std::string& filenamePrefix) override;
+  bool Load(const std::string& filenamePrefix) override;
   
   bool Create(const std::string& vertexSource, const std::string& fragmentSource);
 
@@ -58,8 +58,9 @@ public:
   void Set(int loc, AmjuGL::TextureHandle t);
   void SetInt(int loc, int i);
 
-  virtual void EnableThisShader_ONLY_CALL_FROM_AMJUGL() override;
-  
+  void EnableThisShader_ONLY_CALL_FROM_AMJUGL() override;
+  void DestroyShader_ONLY_CALL_FROM_AMJUGL() override;
+
   int GetProgHandle() const;
   
   int FindUniformLocation(const std::string& uniformName) override;
@@ -74,6 +75,7 @@ private:
   uint32 m_fragmentShaderHandle;
   uint32 m_programHandle;
   std::string m_errorStr;
+  std::string m_reloadName; // for reloading: store original load filename.
 
   // Cache uniform locations
   typedef std::map<std::string, int> LocationMap;

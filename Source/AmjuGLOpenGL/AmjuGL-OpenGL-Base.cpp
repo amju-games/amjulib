@@ -21,6 +21,7 @@
 #include <Drawable.h>
 #include "Internal/OpenGL.h"
 #include "AmjuGL-OpenGL-Base.h"
+#include "GLShader.h"
 #include <AmjuAssert.h>
 #include <AmjuFinal.h>
 
@@ -273,5 +274,13 @@ void AmjuGLOpenGLBase::SetTextureFilter(AmjuGL::TextureFilter tf)
   }
 }
 
+void AmjuGLOpenGLBase::DestroyShader(Shader* glShader)
+{
+  Assert(glShader);
+  if (glShader)
+  {
+    glShader->DestroyShader_ONLY_CALL_FROM_AMJUGL();
+  }
+}
 }
 

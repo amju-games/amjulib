@@ -878,6 +878,14 @@ void AmjuGL::UseShader(Shader* sh)
   impl->UseShader(sh);
 }
 
+void AmjuGL::DestroyShader(Shader* sh)
+{
+  AMJU_CALL_STACK;
+  IMPL_CHECK;
+  if (s_currentShader == sh) s_currentShader = nullptr;
+  impl->DestroyShader(sh);
+}
+
 Shader* AmjuGL::GetCurrentShader()
 {
   return s_currentShader;

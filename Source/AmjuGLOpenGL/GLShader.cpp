@@ -37,6 +37,14 @@ GLShader::GLShader()
 GLShader::~GLShader()
 {
   AMJU_CALL_STACK;
+  // Go via AmjuGL to check that we have not already destroyed
+  //  the GL context.
+  AmjuGL::DestroyShader(this);
+}
+
+void GLShader::DestroyShader_ONLY_CALL_FROM_AMJUGL()
+{
+  AMJU_CALL_STACK;
   if (m_programHandle)
   {
     GL_CHECK(glDeleteProgram(m_programHandle));
@@ -159,10 +167,16 @@ std::cout << "Loading shader: " << shadername << "\n";
     return false;
   }
 
+  // First time around, use shadername, and store for later.
+  // On subsequent reloads, don't use the shadername given - it doesn't
+  //  go through the same code path as the original load, and hasn't
+  //  had the right changes made to it.
+  if (m_reloadName.empty()) m_reloadName = shadername;
+
   // Load files, pass strings to Create()
   // TODO No good, we want the file/line number info
   FileLineVec frag;
-  if (!LoadShaderFile(shadername + "-frag.txt", &frag))
+  if (!LoadShaderFile(m_reloadName + "-frag.txt", &frag))
   {
     ReportError("Failed to load fragment shader file");
     return false;
@@ -170,7 +184,7 @@ std::cout << "Loading shader: " << shadername << "\n";
   std::string fragText = ToString(frag);
 
   FileLineVec vert;
-  if (!LoadShaderFile(shadername + "-vert.txt", &vert))
+  if (!LoadShaderFile(m_reloadName + "-vert.txt", &vert))
   {
     ReportError("Failed to load vertex shader file");
     return false;

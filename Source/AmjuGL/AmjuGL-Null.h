@@ -71,6 +71,7 @@ public:
 
   virtual Shader* LoadShader(const std::string& shaderFileName) { return new ShaderNull; }
   virtual void UseShader(Shader*) {}
+  virtual void DestroyShader(Shader*) {}
 
   virtual Drawable* Create(int) { return 0; }
   virtual void GetScreenshot(unsigned char* buffer, int x, int y, int w, int h) {}

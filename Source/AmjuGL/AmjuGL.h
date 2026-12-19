@@ -322,6 +322,9 @@ public:
   // NB No trailing slash.
   static void SetShaderPrefixDir(const std::string prefixDir);
 
+  // Destroy the resources for the given Shader.
+  static void DestroyShader(Shader*);
+
   // Get subdirectory for shader files for the current impl.
   static std::string GetShaderDir();
 
