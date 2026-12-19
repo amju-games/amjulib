@@ -102,6 +102,7 @@ bool SceneNodeCameraPersp::LoadPerspectiveParams(File* f)
   {
     m_perspective[i] = ToFloat(strs[i]);
   }
+  return true;
 }
 
 bool SceneNodeCameraOrtho::Load(File* f)
